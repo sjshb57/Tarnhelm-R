@@ -9,8 +9,4 @@ captures
 .externalNativeBuild
 .cxx
 local.properties
-app/github
-app/fdroid
-app/google
-app/coolapk
 .kotlin

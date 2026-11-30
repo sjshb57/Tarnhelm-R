@@ -1,6 +1,6 @@
 [versions]
 # Build tooling
-agp = "9.5.2"
+agp = "9.5.3"
 kotlin = "2.4.10"
 ksp = "2.3.11"
 refine = "4.4.0"

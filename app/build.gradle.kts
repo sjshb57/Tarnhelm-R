@@ -39,26 +39,6 @@ android {
         }
     }
 
-    flavorDimensions += "version"
-    productFlavors {
-        create("github") {
-            dimension = "version"
-            buildConfigField("String", "FLAVOR", "\"github\"")
-        }
-        create("google") {
-            dimension = "version"
-            buildConfigField("String", "FLAVOR", "\"google\"")
-        }
-        create("fdroid") {
-            dimension = "version"
-            buildConfigField("String", "FLAVOR", "\"fdroid\"")
-        }
-        create("coolapk") {
-            dimension = "version"
-            buildConfigField("String", "FLAVOR", "\"coolapk\"")
-        }
-    }
-
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_21
         targetCompatibility = JavaVersion.VERSION_21

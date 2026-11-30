@@ -102,15 +102,14 @@ class App : Application() {
         clipboardManager = getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
         notificationManager = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
 
-
         if (isXposedActive()) runCatching {
             context.startService(
                 Intent().apply {
-                    `package` = Config.packageName
+                    component = ComponentName(Config.packageName, Config.bridgeServiceName)
                     action = Config.bridgeAction
                 }
             )
-        }
+        }.onFailure { LogUtil.e(it) }
 
         createSplitConfig()
 

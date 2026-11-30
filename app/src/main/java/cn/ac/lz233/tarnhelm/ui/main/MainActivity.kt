@@ -30,7 +30,6 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import com.permissionx.guolindev.PermissionX
 import kotlinx.coroutines.launch
-import kotlin.system.exitProcess
 
 class MainActivity : BaseActivity() {
 
@@ -60,20 +59,14 @@ class MainActivity : BaseActivity() {
                 action = Intent.ACTION_SEND
                 type = "text/plain"
                 putExtra(Intent.EXTRA_SUBJECT, R.string.app_name.getString())
-                putExtra(
-                    Intent.EXTRA_TEXT, when (BuildConfig.FLAVOR) {
-                        "google" -> "http://play.google.com/store/apps/details?id=${BuildConfig.APPLICATION_ID}"
-                        "fdroid" -> "https://f-droid.org/packages/${BuildConfig.APPLICATION_ID}"
-                        else -> "https://github.com/lz233/Tarnhelm"
-                    }
-                )
+                putExtra(Intent.EXTRA_TEXT, "https://github.com/lz233/Tarnhelm")
             }, R.string.app_name.getString()).apply {
                 useFlymeChooser(false)
             })
         }
         binding.aboutCardView.setOnClickListener {
             val dialogBinding = DialogAboutBinding.inflate(layoutInflater)
-            dialogBinding.versionNameTextView.text = "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) ${BuildConfig.FLAVOR} ${BuildConfig.BUILD_TYPE}"
+            dialogBinding.versionNameTextView.text = "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) ${BuildConfig.BUILD_TYPE}"
             dialogBinding.sourceCodeTextView.movementMethod = LinkMovementMethod.getInstance()
             dialogBinding.sourceCodeTextView.text = getString(R.string.aboutViewSourceCode, "<b><a href='https://github.com/lz233/Tarnhelm'>GitHub</a></b>").toHtml()
             MaterialAlertDialogBuilder(this)
@@ -100,7 +93,8 @@ class MainActivity : BaseActivity() {
     }
 
     private fun init() {
-        showPrivacyPolicyDialog()
+        ConfigDao.agreedPrivacyPolicy = true
+        checkPermissions()
         showRankDialog()
     }
 
@@ -113,26 +107,6 @@ class MainActivity : BaseActivity() {
                 .setAction(R.string.mainRankToastAction) {
                     "market://details?id=${BuildConfig.APPLICATION_ID}".openUrl()
                 }.show()
-        }
-    }
-
-    private fun showPrivacyPolicyDialog() {
-        if (!ConfigDao.agreedPrivacyPolicy && BuildConfig.FLAVOR == "coolapk") {
-            MaterialAlertDialogBuilder(this)
-                .setTitle(R.string.mainPrivacyPolicyDialogTitle)
-                .setMessage(R.string.mainPrivacyPolicyDialogContent)
-                .setCancelable(false)
-                .setPositiveButton(R.string.mainPrivacyPolicyDialogPositiveButton) { _, _ ->
-                    ConfigDao.agreedPrivacyPolicy = true
-                    checkPermissions()
-                }
-                .setNegativeButton(R.string.mainPrivacyPolicyDialogNegativeButton) { _, _ ->
-                    exitProcess(0)
-                }
-                .show()
-        } else {
-            ConfigDao.agreedPrivacyPolicy = true
-            checkPermissions()
         }
     }
 

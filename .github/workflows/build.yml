@@ -34,10 +34,10 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
 
       - name: Assemble debug
-        run: ./gradlew assembleGithubDebug --stacktrace
+        run: ./gradlew assembleDebug --stacktrace
 
       - name: Assemble release
-        run: ./gradlew assembleGithubRelease --stacktrace
+        run: ./gradlew assembleRelease --stacktrace
 
       - name: Upload APKs
         if: always()

@@ -15,10 +15,13 @@ class SaveViaSAFActivity : BaseActivity() {
         if (result.resultCode == RESULT_OK) {
             val originalFileUri = IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java)
             val outputFileUri = result.data?.data
-            if (originalFileUri == null || outputFileUri == null) finish()
+            if (originalFileUri == null || outputFileUri == null) {
+                finish()
+                return@registerForActivityResult
+            }
             launch {
-                val originalStream = BufferedInputStream(contentResolver.openInputStream(originalFileUri!!))
-                val outputStream = BufferedOutputStream(contentResolver.openOutputStream(outputFileUri!!))
+                val originalStream = BufferedInputStream(contentResolver.openInputStream(originalFileUri))
+                val outputStream = BufferedOutputStream(contentResolver.openOutputStream(outputFileUri))
                 originalStream.copyTo(outputStream)
                 originalStream.close()
                 outputStream.close()
